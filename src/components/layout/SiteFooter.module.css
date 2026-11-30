@@ -1,0 +1,19 @@
+.footer {
+  background: var(--color-hill-dark);
+  padding-block: 0 max(32px, env(safe-area-inset-bottom, 0px));
+  font-size: 0.9375rem;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 24px;
+  border-top: 2px dashed rgb(47 42 36 / 0.25);
+}
+
+.inner a {
+  font-weight: 800;
+  text-underline-offset: 3px;
+}

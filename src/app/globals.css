@@ -119,6 +119,23 @@ ol {
     max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--color-ink);
+  color: var(--color-card);
+  font-weight: 800;
+  translate: 0 -200%;
+}
+
+.skip-link:focus {
+  translate: 0 0;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

@@ -1,5 +1,6 @@
 import type { SkillGroup } from "./types";
 
+/** The three shorter groups come first; the Skills grid lays them out 3 then 2. */
 export const skills: readonly SkillGroup[] = [
   {
     name: "Languages",
@@ -8,6 +9,10 @@ export const skills: readonly SkillGroup[] = [
   {
     name: "Web and mobile",
     items: ["React", "React Native", "Node.js", "Express", "Redux", "Firebase"],
+  },
+  {
+    name: "AI",
+    items: ["LLM APIs (Anthropic Claude)", "Prompt engineering", "Chatbots"],
   },
   {
     name: "Python and ML",
@@ -21,10 +26,6 @@ export const skills: readonly SkillGroup[] = [
       "PyTorch",
       "TensorFlow/Keras",
     ],
-  },
-  {
-    name: "AI",
-    items: ["LLM APIs (Anthropic Claude)", "Prompt engineering", "Chatbots"],
   },
   {
     name: "Data, cloud and tools",

@@ -1,0 +1,48 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: rotate 200ms ease;
+}
+
+.card:nth-child(odd) {
+  rotate: -0.8deg;
+}
+
+.card:nth-child(even) {
+  rotate: 0.8deg;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    rotate: 0deg;
+  }
+}
+
+.name {
+  font-size: 1.5rem;
+}
+
+.summary {
+  color: var(--color-ink-muted);
+}
+
+/* Pin the link to the bottom so the buttons line up across cards. */
+.link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+  }
+}

@@ -1,7 +1,10 @@
 .hills {
+  position: relative;
   display: block;
   width: 100%;
   height: clamp(56px, 8vw, 120px);
+  /* Overlap the neighbouring bands by a pixel so no sub-pixel seam shows. */
+  margin-block: -1px;
 }
 
 .down {

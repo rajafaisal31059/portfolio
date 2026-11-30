@@ -1,0 +1,25 @@
+.table {
+  width: 100%;
+  height: auto;
+}
+
+/* The aim preview "marches" toward the target, like the in-game guide. */
+.aimLine {
+  animation: march 900ms linear infinite;
+}
+
+.potLine {
+  animation: march-dash 1400ms linear infinite;
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -7.1;
+  }
+}
+
+@keyframes march-dash {
+  to {
+    stroke-dashoffset: -14;
+  }
+}

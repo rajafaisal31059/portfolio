@@ -1,0 +1,118 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.name {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  line-height: 1;
+}
+
+.status {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-mustard);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.summary {
+  margin-top: 14px;
+  font-size: 1.125rem;
+  color: var(--color-ink-muted);
+}
+
+.highlights {
+  display: grid;
+  gap: 12px;
+  margin-block: 24px 28px;
+  list-style: none;
+}
+
+/* Each point is marked with a pool ball, cycling through the game's colours. */
+.highlights li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-tomato);
+  box-shadow: 1px 2px 0 rgb(47 42 36 / 0.3);
+}
+
+.highlights li:nth-child(4n + 2)::before {
+  background: var(--color-mustard);
+}
+
+.highlights li:nth-child(4n + 3)::before {
+  background: var(--color-teal);
+}
+
+.highlights li:nth-child(4n + 4)::before {
+  background: var(--color-ink);
+}
+
+.screens {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block: 12px 28px;
+}
+
+.phone {
+  width: min(50%, 240px);
+  overflow: hidden;
+  border: 7px solid var(--color-ink);
+  border-radius: 30px;
+  background: var(--color-ink);
+  box-shadow: 0 6px 0 rgb(47 42 36 / 0.18);
+}
+
+.phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+.back {
+  rotate: -5deg;
+  margin-top: 36px;
+}
+
+.front {
+  z-index: 1;
+  rotate: 4deg;
+  margin-left: -12%;
+}
+
+@media (max-width: 860px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .phone {
+    border-width: 5px;
+    border-radius: 24px;
+  }
+
+  .phone img {
+    border-radius: 18px;
+  }
+}

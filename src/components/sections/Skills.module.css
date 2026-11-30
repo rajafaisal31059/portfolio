@@ -1,0 +1,44 @@
+/*
+ * Five groups: three short ones on the first row, the two longest on the
+ * second, so both rows end at the same edge.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+}
+
+.group {
+  grid-column: span 2;
+}
+
+.group:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.name {
+  margin-bottom: 14px;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .group,
+  .group:nth-child(n + 4) {
+    grid-column: span 1;
+  }
+
+  .group:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

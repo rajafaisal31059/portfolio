@@ -1,0 +1,173 @@
+.subheading {
+  margin-block: clamp(48px, 6vw, 72px) 24px;
+  font-size: clamp(1.625rem, 3vw, 2rem);
+}
+
+.roles {
+  display: grid;
+  gap: 32px;
+}
+
+.roleHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 24px;
+  margin-bottom: 22px;
+}
+
+.roleTitle {
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+}
+
+.org {
+  margin-top: 4px;
+  color: var(--color-ink-muted);
+}
+
+.dates {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-track);
+  font-size: 0.875rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.roleBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px clamp(28px, 4vw, 48px);
+}
+
+.highlights {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.highlights li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-tomato);
+}
+
+.asideTitle {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+}
+
+/* Results as little paper stickers. */
+.stat {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-sticker);
+}
+
+.stat:nth-child(odd) {
+  rotate: -1.5deg;
+}
+
+.stat:nth-child(even) {
+  rotate: 1.2deg;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-tomato);
+  white-space: nowrap;
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.clients {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.client {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--color-paper);
+  font-size: 0.9375rem;
+}
+
+.clientName {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.clientRegion {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+}
+
+.degrees {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.degreeMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 16px 18px;
+}
+
+.grade {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-mustard);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+@media (max-width: 860px) {
+  .roleBody,
+  .degrees {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

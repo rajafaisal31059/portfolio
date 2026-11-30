@@ -1,0 +1,28 @@
+.contact {
+  background: var(--color-hill-dark);
+  padding-block: clamp(24px, 4vw, 48px) clamp(56px, 8vw, 96px);
+}
+
+.card {
+  max-width: 760px;
+  padding: clamp(28px, 5vw, 56px);
+  rotate: -1deg;
+}
+
+.title {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.text {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-size: 1.125rem;
+  color: var(--color-ink-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 14px;
+  margin-top: 30px;
+}

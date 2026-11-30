@@ -3,6 +3,8 @@ export const profile = {
   firstName: "Faisal",
   location: "London, UK",
   headline: "Hi, I'm Faisal. I build apps and AI tools.",
+  /** Short line for link previews and the social card. */
+  tagline: "I build apps and AI tools in London.",
   intro:
     "I'm a developer in London with an MSc in AI. I've shipped React Native apps for clients, built a customer chatbot, and right now I'm making papercue, a pool game with a physics engine I wrote myself.",
   /** Used for search results and link previews. */

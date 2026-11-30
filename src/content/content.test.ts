@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { education } from "./education";
 import { experience } from "./experience";
@@ -58,6 +60,16 @@ describe("content integrity", () => {
     const all = [featuredProject, ...projects];
     for (const project of all) expect(project.stack.length).toBeGreaterThan(0);
     expect(new Set(all.map((p) => p.slug)).size).toBe(all.length);
+  });
+
+  it("links the CV to a file that ships with the site", () => {
+    const file = join(process.cwd(), "public", profile.cv.href);
+    expect(existsSync(file), `missing ${file}`).toBe(true);
+    expect(profile.cv.href).toMatch(/\.pdf$/);
+  });
+
+  it("has a valid-looking email address", () => {
+    expect(profile.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
   });
 
   it("has no empty skill groups", () => {

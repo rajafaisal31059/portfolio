@@ -15,13 +15,16 @@ export function Hero() {
           </h1>
           <p className={styles.intro}>{profile.intro}</p>
           <div className={styles.actions}>
-            <ButtonLink href="#work" variant="primary" size="lg">
+            <ButtonLink href="#work" variant="primary">
               See my work
             </ButtonLink>
-            <ButtonLink href={profile.links.github} size="lg" external>
+            <ButtonLink href={profile.cv.href} download={profile.cv.fileName}>
+              Download CV
+            </ButtonLink>
+            <ButtonLink href={profile.links.github} external>
               GitHub
             </ButtonLink>
-            <ButtonLink href={profile.links.linkedin} size="lg" external>
+            <ButtonLink href={profile.links.linkedin} external>
               LinkedIn
             </ButtonLink>
           </div>

@@ -19,6 +19,7 @@ const personJsonLd = {
   "@type": "Person",
   name: profile.name,
   url: siteUrl,
+  email: `mailto:${profile.email}`,
   jobTitle: currentRole?.title,
   worksFor: currentRole && { "@type": "Organization", name: currentRole.company },
   address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },

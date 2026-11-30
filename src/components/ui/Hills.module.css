@@ -1,16 +1,19 @@
 /*
- * The SVG's height is rarely a whole number of pixels, so the rows where it
- * meets its neighbours are shared. Overlapping each neighbour by a pixel
- * stops the page background showing through as a thin line, and the
- * two-colour background makes any anti-aliased edge blend into the band it
- * touches. Each split sits below the lowest point of the hill outline, where
- * the path always covers it.
+ * The SVG's height and position are rarely whole pixels, especially on
+ * screens scaled to 125% or 150%, so the rows where it meets its
+ * neighbours are shared and a thin seam can show. The SVG is lifted above
+ * the next band and overlaps each neighbour by 2px, so its own edges always
+ * sit on a band of the same colour. Its two-colour background matches the
+ * band above at the top and the band below at the bottom. Each split sits
+ * below the lowest point of the hill outline, where the path covers it.
  */
 .hills {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: clamp(56px, 8vw, 120px);
-  margin-block: -1px;
+  margin-block: -2px;
 }
 
 .down {

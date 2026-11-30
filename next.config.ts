@@ -1,22 +1,17 @@
 import type { NextConfig } from "next";
 
 /**
- * The site is fully static: no cookies, headers or per-request data. Every route
- * is prerendered at build time, so Cache Components and Partial Prefetching
- * (which exist to mix static and request-time content) are left off on purpose.
+ * The site is exported as plain static files and hosted on GitHub Pages.
+ * Every route is prerendered at build time; there is no server.
+ *
+ * - `output: "export"` writes the site to ./out.
+ * - Images are served as-is, since there is no server to resize them.
+ * - Response headers can't be set on GitHub Pages, so there is no headers()
+ *   config. The referrer policy is set with a meta tag in the root layout.
  */
-const securityHeaders = [
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-];
-
 const nextConfig: NextConfig = {
-  poweredByHeader: false,
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
-  },
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

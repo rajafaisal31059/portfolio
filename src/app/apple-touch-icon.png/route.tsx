@@ -1,11 +1,12 @@
 import { ImageResponse } from "next/og";
+import { appleTouchIcon } from "@/lib/social-image";
 import { colors } from "@/lib/tokens";
 
-export const size = { width: 180, height: 180 };
-export const contentType = "image/png";
+// Rendered once at build time and exported as out/apple-touch-icon.png.
+export const dynamic = "force-static";
 
 /** Home screen icon for iOS: the same red ball on teal cloth as icon.svg. */
-export default function AppleIcon() {
+export function GET() {
   return new ImageResponse(
     <div
       style={{
@@ -32,6 +33,6 @@ export default function AppleIcon() {
         <div style={{ width: 46, height: 46, borderRadius: 23, background: colors.card }} />
       </div>
     </div>,
-    size,
+    { width: appleTouchIcon.size, height: appleTouchIcon.size },
   );
 }

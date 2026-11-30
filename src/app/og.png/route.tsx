@@ -2,11 +2,11 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
+import { socialImage } from "@/lib/social-image";
 import { colors } from "@/lib/tokens";
 
-export const alt = `${profile.name}. ${profile.tagline}`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// Rendered once at build time and exported as out/og.png.
+export const dynamic = "force-static";
 
 const fontDir = join(process.cwd(), "src/assets/fonts");
 
@@ -29,7 +29,7 @@ const balls = [
 ];
 
 /** The link preview card: name and headline beside a paper-cut pool table. */
-export default async function OpenGraphImage() {
+export async function GET() {
   const [fredoka, nunito] = await Promise.all([
     readFile(join(fontDir, "Fredoka-Bold.ttf")),
     readFile(join(fontDir, "Nunito-Bold.ttf")),
@@ -165,7 +165,8 @@ export default async function OpenGraphImage() {
       </div>
     </div>,
     {
-      ...size,
+      width: socialImage.width,
+      height: socialImage.height,
       fonts: [
         { name: "Fredoka", data: fredoka, style: "normal", weight: 700 },
         { name: "Nunito", data: nunito, style: "normal", weight: 700 },

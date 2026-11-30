@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
+import { appleTouchIcon, socialImage } from "@/lib/social-image";
 import { colors } from "@/lib/tokens";
 import "./globals.css";
 
@@ -30,6 +31,15 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: profile.links.github }],
   creator: profile.name,
   alternates: { canonical: "/" },
+  // GitHub Pages can't send a Referrer-Policy header, so set it here instead.
+  referrer: "strict-origin-when-cross-origin",
+  icons: {
+    apple: {
+      url: appleTouchIcon.url,
+      sizes: `${appleTouchIcon.size}x${appleTouchIcon.size}`,
+      type: appleTouchIcon.type,
+    },
+  },
   openGraph: {
     type: "website",
     url: "/",
@@ -37,11 +47,13 @@ export const metadata: Metadata = {
     title,
     description: profile.description,
     locale: "en_GB",
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description: profile.description,
+    images: [socialImage],
   },
 };
 

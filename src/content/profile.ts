@@ -13,6 +13,6 @@ export const profile = {
   links: {
     github: "https://github.com/rajafaisal31059",
     linkedin: "https://www.linkedin.com/in/faisal-ashfaq-611bb314a",
-    source: "https://github.com/rajafaisal31059/portfolio",
+    source: "https://github.com/rajafaisal31059/rajafaisal31059.github.io",
   },
 } as const;

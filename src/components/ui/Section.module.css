@@ -1,0 +1,30 @@
+.section {
+  padding-block: var(--section-space);
+}
+
+.paper {
+  background: var(--color-paper);
+}
+
+.green {
+  background: var(--color-hill-dark);
+}
+
+.header {
+  max-width: 60ch;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.title {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.intro {
+  margin-top: 12px;
+  font-size: 1.125rem;
+  color: var(--color-ink-muted);
+}
+
+.green .intro {
+  color: var(--color-ink);
+}
